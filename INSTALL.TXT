@@ -1,0 +1,81 @@
+DIALKEEP  Dial Keep for The Major BBS v10                Install Guide v1.0.1
+==============================================================================
+
+Notes on a wall of colored cards, made to work like Google Keep.
+By Marc (Dialsoft) and Claude (Anthropic AI).
+Not made by Google and not connected to a Google account.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).
+- Nothing else.  No runtimes, no activation code, no trial period.
+- ANSI is best.  Callers without it use the same notes with typed commands.
+
+UPGRADING
+Do the same as below, over the old version.  Notes and the settings made on
+the setup pages are kept.  The installer also carries your CNF changes over
+to the new DIALKEEP.MSG, and keeps the old file in DIALKEEP\BACKUP.  The zip
+does not: with it, set them again.
+Dial Notes (DIALNOTE) is another module.  Both can run on one BBS; notes are
+not copied from one to the other.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALKEEP-v1.0.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add Dial Keep to a menu (see below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALKEEP-v1.0.1.zip into C:\BBSV10, keeping folders.
+3. Add Dial Keep to a menu (see below) and start the BBS.
+
+ADD IT TO A MENU
+The BBS only loads a module while a Menu Tree page uses it.  Add a module
+page for "Dial Keep".  If the offline editor doesn't list it, add the page
+with Menu Magician while the BBS is running.  The audit trail shows
+DIALKEEP LOADED at startup.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALKEEP.DLL   the module
+    DIALKEEP.MDF   module definition
+    DIALKEEP.MSG   options and text (the BBS builds DIALKEEP.MCV from it)
+In C:\BBSV10\DIALKEEP:
+    DIALKEEP.TXT   this guide        DIALKEEP.RLN  release notes
+    DIALMRG.EXE   carries your edits of DIALKEEP.MSG over on an update
+    DIALUNIN.EXE  uninstaller, DIALINST.LOG what Setup did (installer only)
+Created by the module (in C:\BBSV10\DIALKEEP):
+    DIALKEEP.DAT   everybody's notes: back this one up
+    DIALKEEP.CFG   settings          DIALKEEP.LOG  only if turned on
+
+FIRST LOOK
+Open Dial Keep and press C to write a note, L for a list with checkboxes.
+Esc closes a note; it is saved by itself.  Arrow keys move, Enter opens,
+? shows all keys, Q leaves.  Anywhere on the BBS, /KEEP and some text makes
+a note.
+
+SETTINGS
+Press , (comma) in Dial Keep.  Holders of the SYSOP key find two more lines
+at the end, which open the setup pages.  Changes work at once.  The same
+settings, and the texts callers see outside of Dial Keep, are in CNF as
+well.  The CFGKEY option says which key opens the setup pages.
+
+IF SOMETHING IS WRONG
+- "DIALKEEP OLD DIALKEEP.MSG" in the audit trail: the options file is from
+  another version and the module stays off.  Install again.
+- "DIALKEEP IS OFF" in the audit trail: DIALKEEP.DAT is not a notes
+  database.  Put your backup copy of it back.
+- Dial Keep isn't there: no Menu Tree page uses it yet.
+
+REMOVING IT
+Windows Settings, Apps, DIALKEEP, or C:\BBSV10\DIALKEEP\DIALUNIN.EXE.  It
+asks before it deletes the notes.  Take the page out of the Menu Tree.
+
+CREDITS
+Marc (Dialsoft) - idea, requirements, testing on a live board.
+Claude (Anthropic AI) - design, code, builds and tests.
+Google Keep is a trademark of Google LLC.  Dial Keep is not affiliated
+with Google.
